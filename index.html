@@ -25,11 +25,11 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 </div></header>
 <style>
 .wall{background:#fff;position:sticky;top:0;z-index:5;padding:10px 0 8px;border-bottom:1px solid var(--line);box-shadow:0 -2px 0 #fff}
-.walls{display:grid;grid-template-columns:1fr;gap:4px}
-@media(min-width:760px){.walls{grid-template-columns:1fr 1fr;gap:18px}}
+.wall .walls{display:grid;grid-template-columns:1fr;gap:2px;max-width:290px;padding-inline:0}
+@media(min-width:560px){.wall .walls{grid-template-columns:1fr 1fr;gap:12px;max-width:min(640px,calc(100% - 32px))}}
 .wall svg{display:block;width:100%;height:auto;overflow:visible}
 .wall figure{margin:0;transition:opacity .2s}.wall figure.off{opacity:.4}
-.wall figcaption{font-size:14px;color:var(--mute);margin-bottom:2px;display:flex;justify-content:space-between}
+.wall figcaption{font-size:12px;color:var(--mute);margin-bottom:2px;display:flex;justify-content:space-between}
 .t{opacity:.17;transition:opacity .2s}.t.on{opacity:1}
 </style>
 <section class="wall" aria-label="Target map"><div class="in walls">
@@ -38,7 +38,7 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 </div>
 <div class="in set"><label>Targets: <b id="kn"></b><select id="kit" aria-label="Target type"><option>USPSA</option><option>IPSC</option><option>PCSL</option></select></label></div></section>
 <style>
-.set{display:flex;justify-content:flex-end}
+.wall .set{display:flex;justify-content:flex-end;max-width:290px;padding-inline:0}@media(min-width:560px){.wall .set{max-width:min(640px,calc(100% - 32px))}}
 .set label{position:relative;font-size:13px;color:var(--mute);padding:2px 0 2px 24px}
 .set b{font-weight:400;text-decoration:underline;text-decoration-color:#c9c4bb;text-underline-offset:3px}
 .set select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
@@ -48,16 +48,12 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 </style>
 <style>
 main{padding-block:6px 28px}
-.d{margin-top:18px}
-.hd{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:2px 12px;width:100%;text-align:start;background:none;border:0;padding:12px 14px 14px;align-items:center}
-.sec{background:var(--tan);color:#1b130a;font-size:clamp(20px,4vw,25px);line-height:1.15;font-weight:700;padding:9px 14px;border-radius:8px}.cat{font-size:14px}.nm{font-size:clamp(18px,3.2vw,21px);line-height:1.25;font-weight:600}
-.sum{font-size:15px;color:var(--mute)}.car{grid-row:1/3;grid-column:2;font-size:22px;color:var(--mute);transition:transform .2s;text-align:center}
-[aria-expanded=true] .car{transform:rotate(90deg)}[aria-expanded=true] .sum{display:none}
-.bd{padding:0 14px 12px}
-.seq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0 0 16px;padding:0}
-.seq li{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:5px 14px 5px 5px;font-weight:600;font-size:17px}
-.seq i{font-style:normal;background:var(--tan);color:#1b130a;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
-.seq small{font-weight:400;font-size:14px;color:var(--mute)}
+.d{margin-top:12px}
+.sec{font-size:inherit;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;text-align:start;border:0;cursor:pointer;background:var(--tan);color:#1b130a;font-size:clamp(20px,4vw,25px);line-height:1.15;font-weight:700;padding:9px 14px;border-radius:8px}
+.car{font-size:26px;line-height:1;transition:transform .2s}[aria-expanded=true] .car{transform:rotate(90deg)}
+.nm{font-size:clamp(18px,3.2vw,21px);line-height:1.25;font-weight:600;margin:0 0 12px}
+.bd{padding:14px 14px 12px}
 .note{background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 16px}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
@@ -122,30 +118,29 @@ const fmt=(i,o)=>new Date(first+i*DAY).toLocaleDateString('en-US',{timeZone:'UTC
 $('logo').src=A.logo;$('kit').value=kit;$('kn').textContent=kit;
 function walls(){for(const w of 'LR'){const k=A.kits[kit],d=k.w[w],len=d.pages[d.pages.length-1]+11,used={};
  const defs=Object.entries(k.img).map(([n,f])=>{const s=A.spr[f];return`<symbol id="${w+n}" viewBox="0 0 ${s[0]} ${s[1]}" preserveAspectRatio="none"><image href="${s[2]}" width="${s[0]}" height="${s[1]}"/></symbol>`}).join('');
- $('s'+w).setAttribute('viewBox',`0 0 ${len} 11`);
+ $('s'+w).setAttribute('viewBox',`0 0 ${len} 11.5`);
  $('s'+w).innerHTML=`<defs>${defs}<clipPath id="c${w}"><rect width="${len}" height="8.5"/></clipPath></defs>`+d.pages.map(x=>`<rect x="${x}" width="11" height="8.5" fill="#fff" stroke="#b9b4ac" stroke-width=".1"/>`).join('')
  +`<g clip-path="url(#c${w})">`+Object.entries(d.t).map(([id,t])=>`<g class="t" data-t="${id}">`+t[2].map(b=>`<use href="#${w+t[0]}" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join('')+'</g>').join('')+`</g><g id="g${w}"></g>`}}
 function light(d){const none=!d,all=none||typeof d.t==='string',on=none?Object.keys({...A.kits[kit].w.L.t,...A.kits[kit].w.R.t}):all?IDS.filter(x=>x[0]===d.t[0]):d.t;
  for(const w of 'LR'){const T=A.kits[kit].w[w].t;let s='';
   for(const g of $('s'+w).querySelectorAll('.t'))g.classList.toggle('on',on.includes(g.dataset.t));
   for(const id in T){const b=T[id][2],x=(b[0][0]+b[b.length-1][0]+b[b.length-1][2])/2+(T[id][0]==='ns_left'?1.7:0),i=on.indexOf(id);
-   if(i>=0&&!all&&!d.cls)s+=`<circle cx="${x}" cy="9.85" r="1.12" fill="#111"/><text x="${x}" y="10.43" text-anchor="middle" font-size="1.65" font-weight="700" fill="#fff">${i+1}</text>`}
+   if(i>=0&&!all&&!d.cls)s+=`<circle cx="${x}" cy="10.05" r="1.3" fill="#111"/><text x="${x}" y="10.72" text-anchor="middle" font-size="1.9" font-weight="700" fill="#fff">${i+1}</text>`}
   $('g'+w).innerHTML=s;const u=on.filter(x=>x[0]===w);$('f'+w).classList.toggle('off',!u.length);
   $('s'+w).setAttribute('aria-label',(w==='L'?'Left':'Right')+' wall. '+(none?'Targets: ':'In use: ')+(u.join(', ')||'none'))}}
-const tt=d=>typeof d.t==='string'?d.t:d.cls?'Uses '+d.t.join(', '):d.t.map(x=>`${label(x)} ${x}`).join(', ');
 const dist=d=>`Stand ${d.cls[1]} ft away for 1/6 arrays, ${d.cls[2]} ft for 1/3`;
 function draw(){W=workout(String(day));const wk=Math.floor(day/7);
  $('title').textContent=fmt(day,{weekday:'long',month:'long',day:'numeric'});
  $('sub').textContent=wk<0?`${CYCLE.name} preview, starts ${fmt(0,{month:'long',day:'numeric'})}`:wk<CYCLE.weeks?`${CYCLE.name}, week ${wk+1} of ${CYCLE.weeks}`:CYCLE.name;
  
  list()}
-function list(){$('list').replaceChildren(...W.map((d,i)=>{const s=el('section','d'),h=el('button','hd'),H=el('h2','sec',d.cat),o=i===open;h.id='h'+i;h.setAttribute('aria-expanded',o);
- h.append(el('span','nm',d.name),el('span','sum',[tt(d),d.p,d.b&&d.b!=='None'?'barrier '+d.b.toLowerCase():'',d.s].filter(Boolean).join(' · ')),el('span','car','›'));
- h.onclick=()=>{open=open===i?-1:i;list();$('h'+i).focus({preventScroll:true})};s.append(H,h);
- if(o){const b=el('div','bd');
+function list(){$('list').replaceChildren(...W.map((d,i)=>{const s=el('section','d'),h=el('button','hd'),H=el('h2','sec'),o=i===open;h.id='h'+i;h.setAttribute('aria-expanded',o);
+ h.append(el('span','',d.cat),el('span','car','›'));H.append(h);
+ h.onclick=()=>{open=open===i?-1:i;list();$('h'+i).focus({preventScroll:true})};s.append(H);
+ if(o){const b=el('div','bd');b.append(el('p','nm',d.name));
   if(d.cls)b.append(el('p','note',`${dist(d)}. Shoot it exactly as the instructions describe.`));
-  const q=el('ol','seq');(typeof d.t==='string'?[d.t]:d.t).forEach((t,n)=>{const l=el('li');if(typeof d.t!=='string'&&!d.cls)l.append(el('i','',n+1));else l.style.paddingInlineStart='14px';l.append(t);if(CYCLE.type[t])l.append(el('small','',label(t)));q.append(l)});b.append(q);
-  if(d.s){const m=el('dl','md');for(const [k,v] of [['Barrier',d.b],['Position',d.p],['Start',d.s]])if(v)m.append(el('dt','',k),el('dd','',v));b.append(m)}
+  const T=typeof d.t==='string'?[['Targets',d.t]]:d.cls?[['Targets',d.t.join(', ')]]:d.t.map((t,n)=>[d.t.length>1?'Target '+(n+1):'Target',`${t} (${label(t)})`]);
+  const m=el('dl','md');for(const [k,v] of [...T,['Barrier',d.b],['Position',d.p],['Start',d.s]])if(v)m.append(el('dt','',k),el('dd','',v));b.append(m);
   const a=el('div','act');if(!NOPAGE.includes(d.name)){const l=el('a','b k','Instructions and video');l.href='https://dryfire.systems/'+d.name.toLowerCase().replace(/,/g,'').replace(/ /g,'-');l.target='_blank';l.rel='noopener';a.append(l)}
   if(a.children.length)b.append(a);s.append(b)}
  return s}));light(W[open])}
@@ -154,7 +149,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==tod
 $('kit').onchange=e=>{kit=e.target.value;$('kn').textContent=kit;try{localStorage.dsKit=kit}catch(x){}walls();light(W[open])};
 walls();draw();
 /* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
-const BUILD='1798244248';
+const BUILD='1798244693';
 if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
  const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
  sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
