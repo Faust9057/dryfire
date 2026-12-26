@@ -35,19 +35,19 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 <section class="wall" aria-label="Target map"><div class="in walls">
  <figure id="fL"><figcaption><span>Left wall</span><span>corner →</span></figcaption><svg id="sL" role="img"></svg></figure>
  <figure id="fR"><figcaption><span>← corner</span><span>Right wall</span></figcaption><svg id="sR" role="img"></svg></figure>
-</div></section>
+</div>
+<div class="in set"><label>Targets: <b id="kn"></b><select id="kit" aria-label="Target type"><option>USPSA</option><option>IPSC</option><option>PCSL</option></select></label></div></section>
 <style>
 .set{display:flex;justify-content:flex-end}
-.set label{position:relative;font-size:13px;color:var(--mute);padding:8px 0 4px 24px}
+.set label{position:relative;font-size:13px;color:var(--mute);padding:2px 0 2px 24px}
 .set b{font-weight:400;text-decoration:underline;text-decoration-color:#c9c4bb;text-underline-offset:3px}
 .set select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
 .set label:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 .md{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 18px;font-size:17px;line-height:1.35}
 .md dt{color:var(--mute)}.md dd{margin:0;font-weight:600}
 </style>
-<div class="in set"><label>Targets: <b id="kn"></b><select id="kit" aria-label="Target type"><option>USPSA</option><option>IPSC</option><option>PCSL</option></select></label></div>
 <style>
-main{padding-block:0 28px}
+main{padding-block:6px 28px}
 .d{margin-top:18px}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:2px 12px;width:100%;text-align:start;background:none;border:0;padding:12px 14px 14px;align-items:center}
 .sec{background:var(--tan);color:#1b130a;font-size:clamp(20px,4vw,25px);line-height:1.15;font-weight:700;padding:9px 14px;border-radius:8px}.cat{font-size:14px}.nm{font-size:clamp(18px,3.2vw,21px);line-height:1.25;font-weight:600}
@@ -126,15 +126,14 @@ const fmt=(i,o)=>new Date(first+i*DAY).toLocaleDateString('en-US',{timeZone:'UTC
 $('logo').src=A.logo;$('kit').value=kit;$('kn').textContent=kit;
 function walls(){for(const w of 'LR'){const k=A.kits[kit],d=k.w[w],len=d.pages[d.pages.length-1]+11,used={};
  const defs=Object.entries(k.img).map(([n,f])=>{const s=A.spr[f];return`<symbol id="${w+n}" viewBox="0 0 ${s[0]} ${s[1]}" preserveAspectRatio="none"><image href="${s[2]}" width="${s[0]}" height="${s[1]}"/></symbol>`}).join('');
- $('s'+w).setAttribute('viewBox',`0 0 ${len} 10.7`);
+ $('s'+w).setAttribute('viewBox',`0 0 ${len} 11`);
  $('s'+w).innerHTML=`<defs>${defs}<clipPath id="c${w}"><rect width="${len}" height="8.5"/></clipPath></defs>`+d.pages.map(x=>`<rect x="${x}" width="11" height="8.5" fill="#fff" stroke="#b9b4ac" stroke-width=".1"/>`).join('')
  +`<g clip-path="url(#c${w})">`+Object.entries(d.t).map(([id,t])=>`<g class="t" data-t="${id}">`+t[2].map(b=>`<use href="#${w+t[0]}" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join('')+'</g>').join('')+`</g><g id="g${w}"></g>`}}
 function light(d){const none=!d,all=none||typeof d.t==='string',on=none?Object.keys({...A.kits[kit].w.L.t,...A.kits[kit].w.R.t}):all?IDS.filter(x=>x[0]===d.t[0]):d.t;
  for(const w of 'LR'){const T=A.kits[kit].w[w].t;let s='';
   for(const g of $('s'+w).querySelectorAll('.t'))g.classList.toggle('on',on.includes(g.dataset.t));
   for(const id in T){const b=T[id][2],x=(b[0][0]+b[b.length-1][0]+b[b.length-1][2])/2+(T[id][0]==='ns_left'?1.7:0),i=on.indexOf(id);
-   s+=`<text x="${x}" y="10.35" text-anchor="middle" font-size="1.75" font-weight="600" fill="${i<0?'#8b8780':'#141414'}">${id}</text>`;
-   if(i>=0&&!all&&!d.cls){const y=T[id][0]==='popper'?b[0][1]-1.55:Math.min(b[0][1]+b[0][3]+1.45,7.05);s+=`<circle cx="${x}" cy="${y}" r="1.35" fill="#111" stroke="#fff" stroke-width=".2"/><text x="${x}" y="${y+.68}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#fff">${i+1}</text>`}}
+   if(i>=0&&!all&&!d.cls)s+=`<circle cx="${x}" cy="9.85" r="1.12" fill="#111"/><text x="${x}" y="10.43" text-anchor="middle" font-size="1.65" font-weight="700" fill="#fff">${i+1}</text>`}
   $('g'+w).innerHTML=s;const u=on.filter(x=>x[0]===w);$('f'+w).classList.toggle('off',!u.length);
   $('s'+w).setAttribute('aria-label',(w==='L'?'Left':'Right')+' wall. '+(none?'Targets: ':'In use: ')+(u.join(', ')||'none'))}}
 const tt=d=>typeof d.t==='string'?d.t:d.cls?'Uses '+d.t.join(', '):d.t.map(x=>`${label(x)} ${x}`).join(', ');
@@ -158,5 +157,10 @@ function list(){$('list').replaceChildren(...W.map((d,i)=>{const s=el('section',
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();open=-1;draw()}});
 $('kit').onchange=e=>{kit=e.target.value;$('kn').textContent=kit;try{localStorage.dsKit=kit}catch(x){}walls();light(W[open])};
 walls();draw();
+/* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
+const BUILD='1798244153';
+if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
+ const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
+ sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
 }
 </script></body></html>
