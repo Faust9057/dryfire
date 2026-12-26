@@ -20,11 +20,11 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 .sub{color:var(--mute);font-size:14px;margin-top:3px}
 </style>
 <header class="top"><div class="in">
- <div class="row"><img id="logo" alt="Dryfire Systems" width="248" height="209"><div><h1 id="title">Daily workout</h1><p class="sub" id="sub"></p></div>
+ <div class="row"><img id="logo" alt="Dryfire Systems" width="248" height="209"><div><h1 id="title">Daily workout</h1><div class="under"><p class="sub" id="sub"></p><div class="set"><label>Targets: <b id="kn"></b><select id="kit" aria-label="Target type"><option>USPSA</option><option>IPSC</option><option>PCSL</option></select></label></div></div></div>
 </div>
 </div></header>
 <style>
-.wall{background:#fff;position:sticky;top:0;z-index:5;padding:10px 0 8px;border-bottom:1px solid var(--line);box-shadow:0 -2px 0 #fff}
+.wall{background:#fff;position:sticky;top:0;z-index:5;padding:6px 0 4px;border-bottom:1px solid var(--line);box-shadow:0 -2px 0 #fff}
 .wall .walls{display:grid;grid-template-columns:1fr;gap:2px;max-width:290px;padding-inline:0}
 @media(min-width:560px){.wall .walls{grid-template-columns:1fr 1fr;gap:12px;max-width:min(640px,calc(100% - 32px))}}
 .wall svg{display:block;width:100%;height:auto;overflow:visible}
@@ -36,10 +36,11 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
  <figure id="fL"><figcaption><span>Left wall</span><span>corner →</span></figcaption><svg id="sL" role="img"></svg></figure>
  <figure id="fR"><figcaption><span>← corner</span><span>Right wall</span></figcaption><svg id="sR" role="img"></svg></figure>
 </div>
-<div class="in set"><label>Targets: <b id="kn"></b><select id="kit" aria-label="Target type"><option>USPSA</option><option>IPSC</option><option>PCSL</option></select></label></div></section>
+</section>
 <style>
-.wall .set{display:flex;justify-content:flex-end;max-width:290px;padding-inline:0}@media(min-width:560px){.wall .set{max-width:min(640px,calc(100% - 32px))}}
-.set label{position:relative;font-size:13px;color:var(--mute);padding:2px 0 2px 24px}
+.under{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px;margin-top:3px}.under .sub{margin:0}
+@media(max-width:420px){.top{padding:12px 0 8px}.row{gap:10px}.row img{width:42px}h1{font-size:clamp(16px,5.8vw,25px)}.under{gap:0 12px}.under .sub,.under .set label{font-size:13px}}
+.set label{position:relative;display:block;white-space:nowrap;font-size:14px;color:var(--mute);padding:2px 0}
 .set b{font-weight:400;text-decoration:underline;text-decoration-color:#c9c4bb;text-underline-offset:3px}
 .set select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
 .set label:focus-within{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
@@ -149,7 +150,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==tod
 $('kit').onchange=e=>{kit=e.target.value;$('kn').textContent=kit;try{localStorage.dsKit=kit}catch(x){}walls();light(W[open])};
 walls();draw();
 /* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
-const BUILD='1798244693';
+const BUILD='1798245019';
 if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
  const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
  sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
