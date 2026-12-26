@@ -24,7 +24,7 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 </div>
 </div></header>
 <style>
-.wall{background:#fff;position:sticky;top:0;z-index:5;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.wall{background:#fff;position:sticky;top:0;z-index:5;padding:10px 0 8px;border-bottom:1px solid var(--line);box-shadow:0 -2px 0 #fff}
 .walls{display:grid;grid-template-columns:1fr;gap:4px}
 @media(min-width:760px){.walls{grid-template-columns:1fr 1fr;gap:18px}}
 .wall svg{display:block;width:100%;height:auto;overflow:visible}
@@ -33,7 +33,7 @@ h1{font-size:clamp(25px,5.4vw,38px);line-height:1.05;font-weight:700;letter-spac
 .t{opacity:.17;transition:opacity .2s}.t.on{opacity:1}
 </style>
 <style>
-.set{max-width:275px}
+.set{max-width:275px;margin-bottom:8px}
 .set label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 .set select{height:44px;border-radius:8px;border:1px solid #b9b4ac;background:#fff;color:var(--ink);padding:0 8px;font-size:16px;font-weight:600;width:100%}
 </style>
@@ -70,17 +70,6 @@ main{padding-block:6px 28px}
 </style>
 <p class="ft">All workouts can be done dry fire or live fire. Questions? <a href="mailto:faust9057@gmail.com">faust9057@gmail.com</a></p>
 </main>
-<style>
-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:var(--ink)}
-.big{height:100%;display:flex;flex-direction:column;padding:18px clamp(16px,4vw,56px);gap:10px;overflow:auto}
-.big .cl{align-self:flex-end;background:none;border:1px solid var(--ink)}
-.big h2{font-size:clamp(34px,8.5vw,96px);line-height:1;font-weight:700}
-.big .tg{font-size:clamp(46px,13vw,150px);line-height:1;font-weight:700;color:#8a5a22}
-.big dl{margin:0;display:grid;gap:4px 18px;grid-template-columns:auto minmax(0,1fr);font-size:clamp(20px,4vw,44px);line-height:1.2;align-items:baseline}
-.big dt{color:var(--mute)}.big dd{margin:0;font-weight:600}
-.big .act{margin-top:auto;flex-wrap:nowrap}.big .act .b{flex:1;justify-content:center;min-height:60px;font-size:20px;}
-</style>
-<dialog id="big" aria-label="Large view"><div class="big"><button class="b cl" id="close">Close</button><p class="cat" id="bc" style="font-size:20px"></p><h2 id="bn"></h2><p class="tg" id="bt"></p><dl id="bl"></dl><div class="act"><button class="b" id="bp">Back</button><button class="b k" id="bx">Next drill</button></div></div></dialog>
 <script>
 /* ---- Everything that changes each cycle ---- */
 const CYCLE={name:'2027A',start:[2026,11,28],weeks:26,
@@ -131,7 +120,7 @@ const label=t=>(CYCLE.type[t]==='A'?'Open':'Partial');
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=864e5,first=Date.UTC(...CYCLE.start),today=()=>{const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-first)/DAY)};
-let day=today(),open=1,W,kit='USPSA';
+let day=today(),open=-1,W,kit='USPSA';
 try{kit=localStorage.dsKit||kit}catch(e){}
 const fmt=(i,o)=>new Date(first+i*DAY).toLocaleDateString('en-US',{timeZone:'UTC',...o});
 $('logo').src=A.logo;$('kit').value=kit;
@@ -140,14 +129,14 @@ function walls(){for(const w of 'LR'){const k=A.kits[kit],d=k.w[w],len=d.pages[d
  $('s'+w).setAttribute('viewBox',`0 0 ${len} 10.7`);
  $('s'+w).innerHTML=`<defs>${defs}<clipPath id="c${w}"><rect width="${len}" height="8.5"/></clipPath></defs>`+d.pages.map(x=>`<rect x="${x}" width="11" height="8.5" fill="#fff" stroke="#b9b4ac" stroke-width=".1"/>`).join('')
  +`<g clip-path="url(#c${w})">`+Object.entries(d.t).map(([id,t])=>`<g class="t" data-t="${id}">`+t[2].map(b=>`<use href="#${w+t[0]}" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join('')+'</g>').join('')+`</g><g id="g${w}"></g>`}}
-function light(d){const all=typeof d.t==='string',on=all?IDS.filter(x=>x[0]===d.t[0]):d.t;
+function light(d){const none=!d,all=none||typeof d.t==='string',on=none?Object.keys({...A.kits[kit].w.L.t,...A.kits[kit].w.R.t}):all?IDS.filter(x=>x[0]===d.t[0]):d.t;
  for(const w of 'LR'){const T=A.kits[kit].w[w].t;let s='';
   for(const g of $('s'+w).querySelectorAll('.t'))g.classList.toggle('on',on.includes(g.dataset.t));
   for(const id in T){const b=T[id][2],x=(b[0][0]+b[b.length-1][0]+b[b.length-1][2])/2+(T[id][0]==='ns_left'?1.7:0),i=on.indexOf(id);
    s+=`<text x="${x}" y="10.35" text-anchor="middle" font-size="1.75" font-weight="600" fill="${i<0?'#8b8780':'#141414'}">${id}</text>`;
    if(i>=0&&!all&&!d.cls){const y=T[id][0]==='popper'?b[0][1]-1.55:Math.min(b[0][1]+b[0][3]+1.45,7.05);s+=`<circle cx="${x}" cy="${y}" r="1.35" fill="#111" stroke="#fff" stroke-width=".2"/><text x="${x}" y="${y+.68}" text-anchor="middle" font-size="1.95" font-weight="700" fill="#fff">${i+1}</text>`}}
   $('g'+w).innerHTML=s;const u=on.filter(x=>x[0]===w);$('f'+w).classList.toggle('off',!u.length);
-  $('s'+w).setAttribute('aria-label',(w==='L'?'Left':'Right')+' wall. In use: '+(u.join(', ')||'none'))}}
+  $('s'+w).setAttribute('aria-label',(w==='L'?'Left':'Right')+' wall. '+(none?'Targets: ':'In use: ')+(u.join(', ')||'none'))}}
 const tt=d=>typeof d.t==='string'?d.t:d.cls?'Uses '+d.t.join(', '):d.t.map(x=>`${label(x)} ${x}`).join(', ');
 const dist=d=>`Stand ${d.cls[1]} ft away for 1/6 arrays, ${d.cls[2]} ft for 1/3`;
 function photo(k,v){const f=el('figure'),base=v.replace(/ with .*/,''),src=PHOTO[base==='None'?'bNone':base],cone=v.match(/with (.*)/);
@@ -160,22 +149,16 @@ function draw(){W=workout(String(day));const wk=Math.floor(day/7);
  list()}
 function list(){$('list').replaceChildren(...W.map((d,i)=>{const s=el('section','d'),h=el('button','hd'),H=el('h2','sec',d.cat),o=i===open;h.id='h'+i;h.setAttribute('aria-expanded',o);
  h.append(el('span','nm',d.name),el('span','sum',[tt(d),d.p,d.b&&d.b!=='None'?'barrier '+d.b.toLowerCase():'',d.s].filter(Boolean).join(' · ')),el('span','car','›'));
- h.onclick=()=>{open=i;list();$('h'+i).focus({preventScroll:true})};s.append(H,h);
+ h.onclick=()=>{open=open===i?-1:i;list();$('h'+i).focus({preventScroll:true})};s.append(H,h);
  if(o){const b=el('div','bd');
   if(d.cls)b.append(el('p','note',`${dist(d)}. Shoot it exactly as the instructions describe.`));
   const q=el('ol','seq');(typeof d.t==='string'?[d.t]:d.t).forEach((t,n)=>{const l=el('li');if(typeof d.t!=='string'&&!d.cls)l.append(el('i','',n+1));else l.style.paddingInlineStart='14px';l.append(t);if(CYCLE.type[t])l.append(el('small','',label(t)));q.append(l)});b.append(q);
   const z=el('div','two');if(d.s){const p=el('div','ph');if(d.b)p.append(photo('Barrier',d.b));if(d.p)p.append(photo('Position',d.p));p.append(photo('Start',d.s));z.append(p)}else z.className='';
   const a=el('div','act');if(!NOPAGE.includes(d.name)){const l=el('a','b k','Instructions and video');l.href='https://dryfire.systems/'+d.name.toLowerCase().replace(/,/g,'').replace(/ /g,'-');l.target='_blank';l.rel='noopener';a.append(l)}
-  const g=el('button','b','Large view');g.onclick=big;a.append(g);z.append(a);b.append(z);s.append(b)}
+  if(a.children.length)z.append(a);b.append(z);s.append(b)}
  return s}));light(W[open])}
-function show(){const d=W[open];$('bc').textContent=`${d.cat}, ${open+1} of 5`;$('bn').textContent=d.name;$('bt').textContent=typeof d.t==='string'?d.t:d.t.join('  ');
- $('bl').replaceChildren(...[['Stand',d.cls&&`${d.cls[1]} ft (1/6), ${d.cls[2]} ft (1/3)`],['Barrier',d.b],['Position',d.p],['Start',d.s]].filter(x=>x[1]).flatMap(([k,v])=>[el('dt','',k),el('dd','',v)]));
- $('bp').disabled=!open;$('bp').style.opacity=open?1:.35;$('bx').textContent=open===4?'Done':'Next drill'}
-function big(){show();$('big').showModal()}
-$('close').onclick=()=>$('big').close();$('big').onclose=()=>list();
-$('bp').onclick=()=>{open--;show()};$('bx').onclick=()=>{if(open===4)$('big').close();else{open++;show()}};
 /* page left open overnight: move to the new day when it is looked at again */
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();open=0;draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day!==today()){day=today();open=-1;draw()}});
 $('kit').onchange=e=>{kit=e.target.value;try{localStorage.dsKit=kit}catch(x){}walls();light(W[open])};
 walls();draw();
 }
