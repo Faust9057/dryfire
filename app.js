@@ -97,7 +97,7 @@ function list(){$('list').replaceChildren(...W.map((d,i)=>{const dn=mask(day)>>i
   s.append(b)}
  return s}));light(W[open]);
  $('fin').hidden=mask(day)!==31;finT()}
-function finT(){let on=false;try{on=!!(UID||pend)}catch(e){}$('fin').textContent=on?'Completed workout logged for '+fmt(day)+'.':'Sign into your training log to record it.'}
+function finT(){let on=false;try{on=!!(UID||pend)}catch(e){}$('fin').textContent=on?'Completed workout logged for '+fmt(day)+'.':'Sign into your training log to record completed workout.'}
 function cal(){const [y,m]=cm,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),end=Math.max(today(),CYCLE.weeks*7-1),a=ym(LO),z=ym(end);
  $('ml').textContent=y+'/'+p2(m+1);
  $('pm').disabled=y*12+m<=a[0]*12+a[1];$('nm').disabled=y*12+m>=z[0]*12+z[1];
@@ -145,7 +145,7 @@ $('out').onclick=async()=>{if(SB)await SB.auth.signOut();UID=null;UEM='';acct()}
 acct();
 walls();draw();
 /* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
-const BUILD='1798341904';
+const BUILD='1798342053';
 if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
  const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
  sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
