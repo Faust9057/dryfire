@@ -96,7 +96,8 @@ function list(){$('list').replaceChildren(...W.map((d,i)=>{const dn=mask(day)>>i
   const m=el('dl','md');for(const [k,v] of [['Barrier',d.b],['Position',d.p],['Start',d.s],['Targets',T]])if(v)m.append(el('dt','',k),el('dd','',v));b.append(m);
   s.append(b)}
  return s}));light(W[open]);
- $('fin').hidden=mask(day)!==31;$('fin').textContent='All five done. Logged for '+fmt(day)+'.'}
+ $('fin').hidden=mask(day)!==31;finT()}
+function finT(){let on=false;try{on=!!(UID||pend)}catch(e){}$('fin').textContent=on?'Completed workout logged for '+fmt(day)+'.':'Sign into your training log to record it.'}
 function cal(){const [y,m]=cm,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),end=Math.max(today(),CYCLE.weeks*7-1),a=ym(LO),z=ym(end);
  $('ml').textContent=y+'/'+p2(m+1);
  $('pm').disabled=y*12+m<=a[0]*12+a[1];$('nm').disabled=y*12+m>=z[0]*12+z[1];
@@ -127,7 +128,7 @@ async function pull(){const r=await SB.from('dryfire_log').select('day,mask').eq
  const db={};for(const x of r.data)db[x.day]=x.mask;const loc=L();
  for(const i of new Set([...Object.keys(db),...Object.keys(loc)])){const m=(db[i]||0)|(loc[i]||0);if(m!==(db[i]||0))push(+i,m);loc[i]=m}
  try{localStorage.dsLog=JSON.stringify(LOG)}catch(e){}draw()}
-function acct(){$('lgin').hidden=!(UID||pend);$('si').hidden=!!UID||pend;$('who').hidden=!UID;$('wem').textContent=UEM}
+function acct(){finT();$('lgin').hidden=!(UID||pend);$('si').hidden=!!UID||pend;$('who').hidden=!UID;$('wem').textContent=UEM}
 function auth(s){pend=false;const was=UID;UID=s?s.user.id:null;UEM=s?s.user.email||'':'';acct();if(UID&&UID!==was)pull()}
 /* the sign-in library is only fetched for people who are signed in, arriving from a sign-in link, or asking for one */
 const loadSB=()=>SBP||(SBP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
@@ -144,7 +145,7 @@ $('out').onclick=async()=>{if(SB)await SB.auth.signOut();UID=null;UEM='';acct()}
 acct();
 walls();draw();
 /* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
-const BUILD='1798340751';
+const BUILD='1798340990';
 if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
  const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
  sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
