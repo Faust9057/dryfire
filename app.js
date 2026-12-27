@@ -95,7 +95,6 @@ function list(){$('list').replaceChildren(...W.map((d,i)=>{const dn=mask(day)>>i
  h.append(el('span','',d.cat),el('span','car','\u203a'));H.append(h);B.append(c,H);
  h.onclick=()=>{open=open===i?-1:i;list();$('h'+i).focus({preventScroll:true})};s.append(B);
  if(o){const b=el('div','bd');if(NOPAGE.includes(d.name))b.append(el('p','nm',d.name));else{const l=el('a','nm lkn'),sg=slug(d.name);l.href='?drill='+sg;l.onclick=e=>{if(!INS[sg]||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();showIns(sg,true)};l.append(el('span','',d.name),el('small','','Click for instructions'));b.append(l)}
-  if(d.cls)b.append(el('p','note',`${dist(d)}. Shoot it exactly as the instructions describe.`));
   const K=A.kits.USPSA.w,T=typeof d.t==='string'?d.t:d.t.map(id=>{const t=K[id[0]].t[id];return `${id} (${TNT[id]||(TNK[kit]||{})[t[0]]||TN[t[0]]}, ${YD[id]||t[1]} yd)`}).join('\n');
   const m=el('dl','md');for(const [k,v] of [['Barrier',d.b],['Position',d.p],['Start',d.s],['Targets',T]])if(v)m.append(el('dt','',k),el('dd','',v));b.append(m);
   s.append(b)}
@@ -157,7 +156,7 @@ $('ibk').onclick=()=>{if(insPushed){history.back();return}leave();draw()};
 addEventListener('popstate',()=>{const q=qd();insPushed=false;if(q){ins=q;fillIns()}else{ins=null;$('iv').pause()}draw()});
 walls();draw();if(qd())showIns(qd(),false);
 /* browsers may hold an old copy for 10 minutes: look once for a newer one and load it */
-const BUILD='1798344097';
+const BUILD='1798381451';
 if(/github\.io$/.test(location.hostname))fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(async t=>{
  const m=t.match(/const BUILD='(\d+)'/);if(!m||+m[1]<=+BUILD||sessionStorage.dsBuild===m[1])return;
  sessionStorage.dsBuild=m[1];await fetch(location.href,{cache:'reload'});location.reload()}).catch(()=>{});
